@@ -3,7 +3,7 @@ export const PLANS = [
     name: "Free",
     slug: "free",
     quota: 10,
-    pagesPerPdf: 5,
+    pagesPerPdf: 10,
     fileSizePerPdf: 4,
     price: {
       amount: 0,
