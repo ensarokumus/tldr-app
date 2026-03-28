@@ -79,6 +79,7 @@ const onUploadComplete = async ({
           id: createdFile.id,
         },
       });
+      return;
     }
 
     // vectorise and index entire document
