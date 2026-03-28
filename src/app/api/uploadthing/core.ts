@@ -33,6 +33,7 @@ const onUploadComplete = async ({
     key: string;
     name: string;
     url: string;
+    ufsUrl: string;
   };
 }) => {
   const isFileExists = await db.file.findFirst({
@@ -48,14 +49,14 @@ const onUploadComplete = async ({
       key: file.key,
       name: file.name,
       userId: metadata.userId,
-      url: file.url,
+      url: file.ufsUrl,
       uploadStatus: "PROCESSING",
     },
   });
 
   try {
     // load pdf for vectorisation
-    const response = await fetch(file.url);
+    const response = await fetch(file.ufsUrl);
     const blob = await response.blob();
     const loader = new PDFLoader(blob);
     const pageLevelDocs = await loader.load();
@@ -78,6 +79,7 @@ const onUploadComplete = async ({
           id: createdFile.id,
         },
       });
+      return;
     }
 
     // vectorise and index entire document
